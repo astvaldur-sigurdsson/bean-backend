@@ -1,0 +1,17 @@
+{
+  "name": "bean-backend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute bean-db --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute bean-db --remote --file=./schema.sql",
+    "secret:jwt": "wrangler secret put JWT_SECRET"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.78.0"
+  }
+}

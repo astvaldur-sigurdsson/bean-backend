@@ -1,0 +1,17 @@
+name = "bean-backend"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+# After running `wrangler d1 create bean-db`, paste the database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "bean-db"
+database_id = "REPLACE_WITH_OUTPUT_FROM_d1_create"
+
+# Set with: wrangler secret put JWT_SECRET
+# (random 32+ chars; do NOT commit)
+[vars]
+# Comma-separated list of usernames allowed to register.
+# Empty = anyone can register. Useful for friends-only mode.
+ALLOWED_USERS = ""
+STARTING_BALANCE_CENTS = "100000"
